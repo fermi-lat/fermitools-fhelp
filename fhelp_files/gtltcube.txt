@@ -141,9 +141,16 @@ PARAMETERS
     thread, whatever the OMP_NUM_THREADS environment variable says. A
     value of 0 uses the OpenMP default: OMP_NUM_THREADS if it is set,
     otherwise every core. The output is identical for any number of
-    threads. On a shared machine, such as a batch node, ask for no more
-    threads than the cores you have been given. This is a hidden
-    parameter.
+    threads, so the setting only affects speed. On your own machine,
+    ask for as many threads as it has cores, counting both performance
+    and efficiency cores: on the machines tested this was always
+    fastest or close to it. Measured speed-ups over one thread were
+    about 9x for a 12-core Apple M4 Pro, 6x for an 8-core desktop, 5x
+    for 6- and 8-core laptops and 3.5x for a 15 W 12-core laptop, which
+    cannot run every core at full speed. Hyperthreads (more threads
+    than cores) gained up to 25% on one laptop and nothing on another.
+    On a shared machine, such as a batch node, ask for no more threads
+    than the cores you have been given. This is a hidden parameter.
 
     (chatter = 2)
     This parameter fixes the output verbosity: no screen output (0),
